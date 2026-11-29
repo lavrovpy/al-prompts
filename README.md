@@ -1,6 +1,6 @@
 A personal library of [Agent Skills](https://agentskills.io/specification) for software engineering, writing, interview prep, translation, language learning, and visual design.
 
-Each tool under `skills/` is packaged as an [Agent Skill](https://agentskills.io/specification) containing a `SKILL.md` instruction file, installable directly into modern agent environments and AI coding tools. `prompts/` holds plain prompts for tools that are not coding agents (voice-mode chat, image models). `workflows/` holds Claude Code workflows (multi-agent scripts) that a skill starts by name; the plugin registers them for you.
+Each tool under `skills/` is packaged as an [Agent Skill](https://agentskills.io/specification) containing a `SKILL.md` instruction file, installable directly into modern agent environments and AI coding tools. `prompts/` holds plain prompts to paste as they are: into tools that are not coding agents (voice-mode chat, image models), or into a coding agent for a quick result without installing a skill. `workflows/` holds Claude Code workflows (multi-agent scripts) that a skill starts by name; the plugin registers them for you.
 
 ## Installing Skills
 
@@ -92,6 +92,8 @@ Some skills use Claude Code-only frontmatter (`disable-model-invocation`, `argum
   - Example: Run `/deepen find out why customers churn`; get a self-contained prompt that works from raw event logs, fits a survival model, and is judged by prediction on held-out customers, plus the access it needs from you.
 - `skills/editor`: Senior English editor and writing coach for polishing professional text (emails, Slack messages, documents) for clarity, tone, and grammar. Keeps a log of your recurring mistakes in `~/writing-log.md` and flags repeat offenders.
   - Example: Provide draft text; receive an edited version, a change rationale, the patterns you keep repeating, and an overall rating. Ask "how am I doing?" for a progress summary.
+- `skills/writing-mistakes`: Catalogue the language mistakes in your own messages to coding agents, read from local session history (Claude Code, Codex, Cursor, T3 Code, Antigravity CLI; other harnesses through a small adapter file). A cheap model marks every mistake, and a mistake is kept only when its quote stands word for word in the message it cites. The mistakes are sorted into buckets (articles, prepositions, verb forms and so on), each with a study page: the rule per sub-pattern, your own sentences corrected, why your first language produces the mistake, and three sets of exercises. With a Wispr Flow history it separates what you typed from what you dictated, and reads the raw speech too. English by default; another language needs a categories file. In Claude Code the fan-out runs as the workflow bundled in the skill folder; other harnesses run the same stages with subagents. For a first result in about ten minutes without installing anything, paste `prompts/my-writing-mistakes.md`.
+  - Example: Run `/writing-mistakes` (or `/writing-mistakes 30 days`); get mistakes per 1,000 words typed and spoken, a study order, the ten habits that remove the most mistakes, and a page per bucket as Markdown or in Notion.
 
 ### Interview Preparation
 
@@ -124,3 +126,4 @@ Some skills use Claude Code-only frontmatter (`disable-model-invocation`, `argum
 
 - `prompts/duolingo-at-home.md`: "Video call with Lily", a sarcastic teenage character for CEFR A2 conversation practice. Written for voice-mode chat apps; paste it as a system prompt.
 - `prompts/language-learning-infographic.md`: Illustrated vocabulary poster generator in textbook style. Written for image models; approve the copy deck, then generate a 16:9 poster.
+- `prompts/my-writing-mistakes.md`: The short version of `skills/writing-mistakes`. Paste it into a coding agent on the machine that holds your session history (Claude Code, Codex, Cursor) and replace `[FIRST_LANGUAGE]`; it reads your 300 most recent messages and replies with your English mistakes by category, three of your own sentences corrected per category, and the three habits that remove the most.
