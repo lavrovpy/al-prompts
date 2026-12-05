@@ -43,7 +43,8 @@
         "./skills/study-questions",
         "./skills/text-to-svg-for-slide",
         "./skills/translator-en-ukr",
-        "./skills/whiteboard"
+        "./skills/whiteboard",
+        "./skills/writing-mistakes"
       ]
     }
   ]

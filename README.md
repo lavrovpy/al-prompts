@@ -1,6 +1,6 @@
 A personal library of [Agent Skills](https://agentskills.io/specification) for software engineering, writing, interview prep, language learning, and visual design.
 
-`skills/` holds the skills (one `SKILL.md` each), `workflows/` the Claude Code multi-agent scripts some skills start, and `prompts/` plain prompts for chat and image models.
+`skills/` holds the skills (one `SKILL.md` each), `workflows/` the Claude Code multi-agent scripts some skills start, and `prompts/` plain prompts for coding agents, chat apps, and image models.
 
 ## Install
 
@@ -47,6 +47,7 @@ Then restart Codex. Some skills use Claude Code-only frontmatter (`disable-model
 ### Writing
 
 - [`editor`](skills/editor): Edit emails, Slack messages and documents, and log your recurring mistakes in `~/writing-log.md`.
+- [`writing-mistakes`](skills/writing-mistakes): Find recurring language mistakes in your coding-agent messages and build study pages with corrected examples and exercises.
 - [`text-to-svg-for-slide`](skills/text-to-svg-for-slide): Generate self-contained SVG slides and diagrams for Miro, Figma, Notion, Google Slides, and email.
 
 ### Interviews
@@ -66,3 +67,4 @@ Then restart Codex. Some skills use Claude Code-only frontmatter (`disable-model
 
 - [`duolingo-at-home.md`](prompts/duolingo-at-home.md): Sarcastic teenage character for A2 voice-mode conversation practice.
 - [`language-learning-infographic.md`](prompts/language-learning-infographic.md): Textbook-style vocabulary poster for image models.
+- [`my-writing-mistakes.md`](prompts/my-writing-mistakes.md): Audit your 300 most recent coding-agent messages for English mistakes and get corrected examples.

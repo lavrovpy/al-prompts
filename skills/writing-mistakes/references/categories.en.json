@@ -1,0 +1,21 @@
+[
+  {"key": "article", "means": "a/an/the missing, extra or wrong", "bucket": "articles", "title": "Articles: a, an, the"},
+  {"key": "preposition", "means": "wrong, missing or extra preposition", "bucket": "prepositions", "title": "Prepositions"},
+  {"key": "tense", "means": "wrong tense or aspect (present perfect vs past simple, simple vs continuous, future forms, tense after \"when/if\")", "bucket": "tenses", "title": "Tenses, conditionals and modal verbs"},
+  {"key": "conditional", "means": "wrong verb forms in an if-sentence or after \"wish\"", "bucket": "tenses", "title": "Tenses, conditionals and modal verbs"},
+  {"key": "modal", "means": "wrong modal verb or wrong structure around it", "bucket": "tenses", "title": "Tenses, conditionals and modal verbs"},
+  {"key": "verb_form", "means": "wrong form of the verb (third-person -s, past participle, infinitive vs -ing after a verb, form after a modal or after \"to\")", "bucket": "verb-forms", "title": "Verb forms"},
+  {"key": "agreement", "means": "subject and verb disagree, or this/these/that/those disagrees with its noun", "bucket": "agreement", "title": "Subject and verb agreement"},
+  {"key": "plural_countability", "means": "wrong plural, uncountable noun used as countable, much/many, less/fewer", "bucket": "plurals", "title": "Plurals and countable nouns"},
+  {"key": "word_order", "means": "words in the wrong order in a statement (adverb position, object position)", "bucket": "word-order", "title": "Word order"},
+  {"key": "question_form", "means": "direct or indirect question built wrongly (missing do/does/did, inverted order after \"I wonder\")", "bucket": "questions", "title": "Questions and indirect questions"},
+  {"key": "pronoun_determiner", "means": "wrong or missing pronoun, possessive, \"it/there\" subject, some/any, each/every, other/another", "bucket": "pronouns", "title": "Pronouns and determiners"},
+  {"key": "connector", "means": "wrong conjunction or relative pronoun (which/that/who/what, because/so, although/despite)", "bucket": "connectors", "title": "Connectors and relative clauses"},
+  {"key": "word_choice", "means": "a wrong word, a false friend, a wrong collocation (make/do, say/tell)", "bucket": "word-choice", "title": "Word choice and literal translations"},
+  {"key": "phrasal_idiom", "means": "an unidiomatic phrase that reads like a word-for-word translation", "bucket": "word-choice", "title": "Word choice and literal translations"},
+  {"key": "word_class", "means": "adjective instead of adverb, noun instead of verb, and similar", "bucket": "word-class", "title": "Word class: adjective, adverb, noun, verb"},
+  {"key": "sentence_structure", "means": "missing subject or missing verb (\"is/are\"), run-on or broken sentence", "bucket": "sentence-structure", "title": "Missing subjects and verbs"},
+  {"key": "comparison", "means": "comparative or superlative built wrongly, \"more better\", \"as ... than\"", "bucket": "other", "title": "Comparisons, punctuation and the rest"},
+  {"key": "punctuation", "means": "apostrophes (its/it's), comma splices that join two full sentences", "bucket": "other", "title": "Comparisons, punctuation and the rest"},
+  {"key": "other", "means": "a definite mistake that fits none of the above", "bucket": "other", "title": "Comparisons, punctuation and the rest"}
+]
