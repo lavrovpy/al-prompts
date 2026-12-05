@@ -42,6 +42,7 @@ Then restart Codex. Some skills use Claude Code-only frontmatter (`disable-model
 - [`deepen`](skills/deepen): Rewrite a task as a deeper version of itself, with raw inputs, sharper methods, and an outside judge.
 - [`codebase-study-plan`](skills/codebase-study-plan): Audit a repo and build a week-by-week study plan anchored in its code.
 - [`qa-sweep-kit`](skills/qa-sweep-kit): Explore a running web app with browser agents and file verified Jira tickets with screenshots and video. Claude Code only; needs `agent-browser`, Node 18+, ffmpeg, jq.
+- [`record-feature-video`](skills/record-feature-video) records captioned browser demos in `agent-browser`, assembles scenes with ffmpeg, and checks for names on screen with OCR. Needs Tesseract and Python 3.
 - [`whiteboard`](skills/whiteboard): Explain code on an Excalidraw+ board and answer `@claude` notes left on it. Needs an Excalidraw+ API key.
 
 ### Writing
