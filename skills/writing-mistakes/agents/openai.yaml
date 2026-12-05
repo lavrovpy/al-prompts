@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writing Mistakes"
+  short_description: "Catalogue the language mistakes in your own messages to coding agents and build study pages from them"
+  default_prompt: "Use $writing-mistakes to catalogue the English mistakes in my messages to coding agents over the last 90 days and write a study page per bucket."
+policy:
+  allow_implicit_invocation: false

@@ -36,7 +36,7 @@ allowed-tools: Read, Grep, Glob, Edit, Bash(mktemp:*), Bash(claude -p:*), Bash(c
    - **P2** medium: a bug under edge conditions, or a design, types, config or error-handling issue worth fixing in this branch
    - **P3** low: a minor issue, or an idea fine to defer to a ticket
 
-   Drop an entry you cannot see in the code, and say why. A failing test the diff does not explain: rerun it at the merge-base in a throwaway worktree; if it fails there too, report it and leave it.
+   Drop an entry you cannot see in the code, and say why. A failing test the diff does not explain: rerun it at the merge-base in a throwaway worktree; if it fails there too, report it and leave it. A finding in code this branch did not change is pre-existing: fix it only when the fix is small and sits in a file the branch already touches; otherwise report it unfixed.
 
 5. **Fix.** P0 first, then P1, then P2, each only where the fix is local and unambiguous. Report P3 unfixed. Then rerun every suite from step 2: a test that passed before and fails now means revert the fix that broke it.
 

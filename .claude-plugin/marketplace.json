@@ -36,6 +36,7 @@
         "./skills/notes-verification",
         "./skills/qa-sweep-kit",
         "./skills/record-feature-video",
+        "./skills/remove-merged-worktrees",
         "./skills/review-branch",
         "./skills/self-reflection",
         "./skills/ship",
@@ -43,7 +44,8 @@
         "./skills/study-questions",
         "./skills/text-to-svg-for-slide",
         "./skills/translator-en-ukr",
-        "./skills/whiteboard"
+        "./skills/whiteboard",
+        "./skills/writing-mistakes"
       ]
     }
   ]
