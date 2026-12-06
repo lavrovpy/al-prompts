@@ -45,10 +45,14 @@ Done when: a reviewer can open those paths first and know what question they are
 
 ### Screenshots
 
-Required when the diff changes a UI, a rendered page or document, an email, a chart, or terminal output a user reads. Show before and after for changed screens, and the after state alone for new ones. Capture them yourself by running the app with the browser or screenshot tool you have; the dev server is usually already running.
+Required when the diff changes a UI, a rendered page or document, an email, a chart, or terminal output a user reads. Show before and after for changed screens, and the after state alone for new ones. Capture them yourself by running the app with the browser or screenshot tool you have; the dev server is usually already running. In a stack, "before" is the PR below, not the default branch; when you only have a default-branch shot, say so in the caption.
 
-- GitLab: upload each image with the project uploads API (`POST /projects/:id/uploads`) and paste the returned `markdown` into the section.
-- GitHub has no API for PR attachments. Open the PR as a draft with a `## Screenshots` section that lists each missing shot as `<!-- TODO: after: settings page, dark mode -->`, save the captures locally, and report their paths so the user can drag them in and mark the PR ready.
+Lay each changed screen out as a two-column `| Before | After |` table under a one-line caption naming the screen. Write every image as `![what this shot shows](./img/<name>.png)` and save the files in an `img/` folder next to the body file, so the same body works on both hosts:
+
+- GitHub: pass each file to `gh pr create` or `gh pr edit` as `--attach ./img/<name>.png` (gh 2.99 or later). gh uploads it to GitHub's attachment store and rewrites the matching `./img/` reference in the body to the uploaded URL.
+- GitLab: upload each image with the project uploads API (`POST /projects/:id/uploads`) and replace its `./img/` reference with the returned `markdown`.
+
+Done when the opened body contains no `./img/` reference: each one left behind is an upload that failed. When an upload cannot succeed (gh older than 2.99, an API error you cannot fix), open the PR/MR as a draft, turn each missing shot into `<!-- TODO: after: settings page, dark mode -->`, and report the local paths so the user can drag them in.
 
 Omit the section when nothing visible changed.
 
@@ -56,7 +60,7 @@ Omit the section when nothing visible changed.
 
 - Title: name the cause, what is wrong in the files this diff changes, in 72 characters or fewer, with the ticket key when there is one. The symptom goes in Summary; the mechanism stays in the diff.
 - Base: the branch below in a stack, otherwise the repo's default branch unless the user named another.
-- GitHub: `gh pr create --title <title> --body-file <file>`, adding `--base <branch>` in a stack, `--head <branch>` when that branch is not checked out, and `--draft` when screenshots are owed.
+- GitHub: `gh pr create --title <title> --body-file <file>`, adding `--attach ./img/<name>.png` per screenshot, `--base <branch>` in a stack, `--head <branch>` when that branch is not checked out, and `--draft` when screenshots are owed.
 - GitLab: `glab mr create --title <title> --description-file <file> --yes`, adding `--target-branch <branch>` in a stack, `--source-branch <branch>` when that branch is not checked out, and `--draft` when screenshots are owed.
 - Report the URL, base and head branches, draft status, and any screenshots still owed.
 
