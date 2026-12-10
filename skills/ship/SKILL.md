@@ -6,10 +6,10 @@ description: Commit, push with lease, and open the PR/MR for the current work in
 Ship the current work. Do not ask for confirmation at any step.
 
 1. **Branch.** If `git branch --show-current` is `main`, `master` or `develop`, create a branch first (`git switch -c <short-kebab-name>`).
-2. **Choose the files.** Stage by path only the files this task changed; never `git add -A`. Leave unstaged, and list in the report, anything secret-like (`.env*`, keys, `*.pem`, credentials) and changes the task did not make, such as another session's edits.
+2. **Choose the files.** Stage by path only the files this task changed. Leave unstaged, and list in the report, anything secret-like (`.env*`, keys, `*.pem`, credentials) and changes the task did not make, such as another session's edits.
 3. **Split.** Prefer [stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs): when the work splits into steps a reviewer can judge one at a time (a refactor, then the feature on top of it), give each step its own branch, based on the one below. A change that is already one small step stays one branch. Done when every staged file belongs to exactly one branch.
 4. **Commit** on each branch, bottom up, only that step's files. Message: follow `.agents/skills/git-commit-message` if the repo has it; otherwise a conventional commit (`type(scope): imperative summary`, body with the why) from that step's diff. `git commit -F <file>`.
-5. **Push** with lease, never `--force`:
+5. **Push** with lease:
    - One branch: `git push --force-with-lease -u origin HEAD`.
    - GitHub stack: `gh stack push` (`gh extension install github/gh-stack` if `gh extension list` lacks it).
    - GitLab stack: `glab stack sync --skip-mr-creation`, so the MRs get written bodies in step 6.
