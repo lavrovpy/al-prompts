@@ -30,7 +30,9 @@ The branch counts as merged when either test passes.
   |---|---|---|
   | GitHub | `gh pr list --state merged --head <branch> --json number,url,headRefOid` | `headRefOid` |
   | GitLab, including self-hosted | `glab mr list --merged --source-branch <branch> -F json` | `sha` |
-  | Any other host | Use the host's CLI or API if it is installed and signed in. If it isn't, use only the git test. | |
+  | Any other host | The host's CLI or API | |
+
+  If the host's CLI or API is not installed and signed in, use only the git test.
 
   If your instructions name a specific account for a repository owner, use that account for the command.
 
